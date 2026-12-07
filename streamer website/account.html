@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аккаунт — 42LAUNCHER</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <a class="site-logo" href="index.html">42LAUNCHER</a>
+
+        <div class="header-right">
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="music.html">Музыка</a>
+                <a class="active" href="account.html">Аккаунт</a>
+            </nav>
+
+            <div class="avatar-placeholder">
+                <img id="header-avatar" src="5.png" alt="Аватар">
+            </div>
+        </div>
+    </header>
+
+    <main class="account-main">
+
+        <div class="account-heading">
+            <h1>ЛИЧНЫЙ КАБИНЕТ</h1>
+            <p>Управление твоим профилем 42LAUNCHER</p>
+        </div>
+
+        <section class="account-profile">
+
+            <div class="account-avatar">
+                <img id="profile-avatar" src="5.png" alt="Аватар">
+            </div>
+
+            <div class="account-user-info">
+                <h2 id="profile-name">USERNAME</h2>
+                <span class="account-status">ПОЛЬЗОВАТЕЛЬ 42LAUNCHER</span>
+                <p id="profile-bio">Описание профиля</p>
+            </div>
+
+        </section>
+
+        <section class="account-card">
+
+            <h3>НАСТРОЙКИ ПРОФИЛЯ</h3>
+
+            <div class="account-field">
+                <label for="name">ОТОБРАЖАЕМОЕ ИМЯ</label>
+                <input class="account-input" id="name" type="text" maxlength="30">
+            </div>
+
+            <div class="account-field">
+                <label for="username">ЮЗЕРНЕЙМ</label>
+                <input class="account-input" id="username" type="text" maxlength="20">
+            </div>
+
+            <div class="account-field">
+                <label for="pfp">ССЫЛКА НА АВАТАРКУ</label>
+                <input
+                    class="account-input"
+                    id="pfp"
+                    type="url"
+                    placeholder="https://example.com/avatar.png"
+                >
+            </div>
+
+            <div class="account-field">
+                <label for="bio">ОПИСАНИЕ ПРОФИЛЯ</label>
+                <textarea
+                    class="account-input"
+                    id="bio"
+                    maxlength="160"
+                    placeholder="Расскажи немного о себе..."
+                ></textarea>
+            </div>
+
+            <button class="account-button" id="save-button" type="button">
+                СОХРАНИТЬ ИЗМЕНЕНИЯ
+            </button>
+
+            <p id="save-message"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="js/account.js"></script>
+
+</body>
+</html>

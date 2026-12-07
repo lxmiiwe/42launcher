@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — 42LAUNCHER</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #101010;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            padding: 30px 20px;
+            background: #181818;
+            border-right: 1px solid #292929;
+        }
+
+        .logo {
+            display: block;
+            margin-bottom: 45px;
+            color: #fff;
+            font-size: 19px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        .sidebar-label {
+            margin: 0 0 12px;
+            color: #666;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-button {
+            display: block;
+            width: 100%;
+            margin-bottom: 7px;
+            padding: 13px 15px;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #aaa;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .nav-button:hover,
+        .nav-button.active {
+            background: #292929;
+            color: #fff;
+        }
+
+        .nav-button.active {
+            box-shadow: inset 3px 0 #a855f7;
+        }
+
+        .sidebar-bottom {
+            margin-top: 40px;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            margin-bottom: 15px;
+            color: #888;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #393939;
+            border-radius: 8px;
+            background: transparent;
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .logout-button:hover {
+            color: #fff;
+            background: #292929;
+        }
+
+        .admin-main {
+            width: 100%;
+            max-width: 1200px;
+            padding: 45px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+            font-weight: 900;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-card {
+            margin-bottom: 22px;
+            padding: 25px;
+            border: 1px solid #292929;
+            border-radius: 13px;
+            background: #191919;
+        }
+
+        .admin-card h2 {
+            margin: 0 0 22px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #999;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #353535;
+            border-radius: 8px;
+            outline: none;
+            background: #101010;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #a855f7;
+        }
+
+        .field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .primary-button,
+        .secondary-button,
+        .danger-button {
+            padding: 12px 17px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .primary-button {
+            background: #a855f7;
+            color: #fff;
+        }
+
+        .primary-button:hover {
+            background: #9333ea;
+        }
+
+        .secondary-button {
+            background: #303030;
+            color: #fff;
+        }
+
+        .danger-button {
+            background: #492222;
+            color: #ffaaaa;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .5;
+        }
+
+        .status-message {
+            min-height: 18px;
+            margin: 15px 0 0;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .items-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .admin-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #303030;
+            border-radius: 9px;
+            background: #141414;
+        }
+
+        .admin-item-info {
+            min-width: 0;
+        }
+
+        .admin-item-info strong {
+            display: block;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+        }
+
+        .admin-item-info span {
+            display: block;
+            margin-top: 5px;
+            color: #777;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-shrink: 0;
+            gap: 7px;
+        }
+
+        .item-actions button {
+            padding: 8px 10px;
+            border: 1px solid #383838;
+            border-radius: 6px;
+            background: #222;
+            color: #ddd;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .item-actions button.delete {
+            color: #ff9999;
+        }
+
+        .empty-message {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .access-screen {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .access-card {
+            max-width: 420px;
+            padding: 35px;
+            border: 1px solid #303030;
+            border-radius: 14px;
+            background: #191919;
+        }
+
+        .access-card h1 {
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .access-card p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .access-card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #c084fc;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 750px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+                border-right: 0;
+                border-bottom: 1px solid #292929;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-label {
+                margin-top: 15px;
+            }
+
+            .nav-button {
+                display: inline-block;
+                width: auto;
+                margin: 0 4px 5px 0;
+                padding: 10px 12px;
+            }
+
+            .sidebar-bottom {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+                margin-top: 15px;
+            }
+
+            .sidebar-bottom a {
+                margin: 0;
+            }
+
+            .logout-button {
+                width: auto;
+            }
+
+            .admin-main {
+                padding: 25px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .admin-card {
+                padding: 18px;
+            }
+
+            .admin-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="access-screen" class="access-screen">
+    <div class="access-card">
+        <h1 id="access-title">ПРОВЕРКА ДОСТУПА</h1>
+        <p id="access-message">Проверяем авторизацию...</p>
+        <a href="index.html">Вернуться на сайт</a>
+    </div>
+</div>
+
+<div class="admin-layout" id="admin-layout" hidden>
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo">42LAUNCHER</a>
+
+        <p class="sidebar-label">УПРАВЛЕНИЕ САЙТОМ</p>
+
+        <button class="nav-button active" data-tab="news">Новости</button>
+        <button class="nav-button" data-tab="tracks">Треки</button>
+        <button class="nav-button" data-tab="dailyClip">Клип дня</button>
+        <button class="nav-button" data-tab="popularClip">Популярный клип</button>
+        <button class="nav-button" data-tab="release">Последний релиз</button>
+
+        <div class="sidebar-bottom">
+            <a href="index.html">← На сайт</a>
+            <button class="logout-button" id="logout-button">Выйти</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <div class="page-heading">
+            <h1 id="page-title">НОВОСТИ</h1>
+            <p>Панель управления контентом 42LAUNCHER</p>
+        </div>
+
+        <!-- НОВОСТИ -->
+
+        <section class="admin-panel active" id="panel-news">
+
+            <div class="admin-card">
+                <h2 id="news-form-title">Добавить новость</h2>
+
+                <form id="news-form">
+                    <input type="hidden" name="documentId">
+
+                    <div class="field">
+                        <label>Заголовок</label>
+                        <input name="title" type="text" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Текст новости</label>
+                        <textarea name="text" required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Ссылка (необязательно)</label>
+                        <input name="url" type="url">
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-button" type="submit">Сохранить новость</button>
+                        <button class="secondary-button cancel-edit" type="button" hidden>Отмена</button>
+                    </div>
+
+                    <p class="status-message" id="news-status"></p>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Все новости</h2>
+                <div class="items-list" id="news-list">
+                    <p class="empty-message">Загрузка...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ТРЕКИ -->
+
+        <section class="admin-panel" id="panel-tracks">
+
+            <div class="admin-card">
+                <h2 id="tracks-form-title">Добавить трек</h2>
+
+                <form id="tracks-form">
+                    <input type="hidden" name="documentId">
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Название трека</label>
+                            <input name="title" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Исполнитель</label>
+                            <input name="artist" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Ссылка на обложку</label>
+                            <input name="coverUrl" type="url">
+                        </div>
+
+                        <div class="field">
+                            <label>Ссылка на прослушивание</label>
+                            <input name="listenUrl" type="url">
+                        </div>
+
+                        <div class="field">
+                            <label>Год</label>
+                            <input name="year" type="number">
+                        </div>
+
+                        <div class="field">
+                            <label>Тип релиза</label>
+                            <input name="type" placeholder="Single, Album, EP...">
+                        </div>
+
+                        <div class="field">
+                            <label>Порядок отображения</label>
+                            <input name="order" type="number" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-button" type="submit">Сохранить трек</button>
+                        <button class="secondary-button cancel-edit" type="button" hidden>Отмена</button>
+                    </div>
+
+                    <p class="status-message" id="tracks-status"></p>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Все треки</h2>
+                <div class="items-list" id="tracks-list">
+                    <p class="empty-message">Загрузка...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- КЛИП ДНЯ -->
+
+        <section class="admin-panel" id="panel-dailyClip">
+
+            <div class="admin-card">
+                <h2>Настройки клипа дня</h2>
+
+                <form id="dailyClip-form">
+                    <div class="field">
+                        <label>Название клипа</label>
+                        <input name="title" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Twitch Clip ID</label>
+                        <input name="clipId" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Ссылка на клип</label>
+                        <input name="linkUrl" type="url" required>
+                    </div>
+
+                    <button class="primary-button" type="submit">Сохранить клип</button>
+                    <p class="status-message" id="dailyClip-status"></p>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- ПОПУЛЯРНЫЙ КЛИП -->
+
+        <section class="admin-panel" id="panel-popularClip">
+
+            <div class="admin-card">
+                <h2>Настройки популярного клипа</h2>
+
+                <form id="popularClip-form">
+                    <div class="field">
+                        <label>Название клипа</label>
+                        <input name="title" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Исполнитель</label>
+                        <input name="artist">
+                    </div>
+
+                    <div class="field">
+                        <label>Ссылка на изображение</label>
+                        <input name="imageUrl" type="url">
+                    </div>
+
+                    <div class="field">
+                        <label>Ссылка на клип</label>
+                        <input name="linkUrl" type="url">
+                    </div>
+
+                    <button class="primary-button" type="submit">Сохранить клип</button>
+                    <p class="status-message" id="popularClip-status"></p>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- ПОСЛЕДНИЙ РЕЛИЗ -->
+
+        <section class="admin-panel" id="panel-release">
+
+            <div class="admin-card">
+                <h2>Настройки последнего релиза</h2>
+
+                <form id="release-form">
+                    <div class="field">
+                        <label>Название релиза</label>
+                        <input name="title" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Исполнитель</label>
+                        <input name="artist" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Описание</label>
+                        <textarea name="description"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Ссылка на обложку</label>
+                        <input name="coverUrl" type="url">
+                    </div>
+
+                    <div class="field">
+                        <label>Ссылка на прослушивание</label>
+                        <input name="listenUrl" type="url">
+                    </div>
+
+                    <button class="primary-button" type="submit">Сохранить релиз</button>
+                    <p class="status-message" id="release-status"></p>
+                </form>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+
+</body>
+</html>

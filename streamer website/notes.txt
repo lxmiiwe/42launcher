@@ -1,0 +1,1156 @@
+
+/* =========================================
+   42LAUNCHER — MAIN STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background: #121212;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.page {
+    width: 1440px;
+    max-width: calc(100% - 48px);
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    position: relative;
+    color: #858585;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #fff;
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 100%;
+    height: 2px;
+    background: #a855f7;
+    border-radius: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.site-logo {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.avatar-placeholder {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #292929;
+    border: 1px solid #383838;
+}
+
+.avatar-placeholder img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    padding-top: 30px;
+}
+
+
+/* =========================================
+   STREAM AND CLIP
+========================================= */
+
+.top-section {
+    width: 969px;
+    max-width: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.stream,
+.clip {
+    width: 340px;
+    flex: 0 0 340px;
+}
+
+.stream > h2,
+.clip > h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 900;
+    letter-spacing: .3px;
+}
+
+.stream-screen,
+.clip-screen {
+    width: 340px;
+    height: 191px;
+    overflow: hidden;
+    background: #202020;
+    border: 1px solid #303030;
+    border-radius: 10px;
+}
+
+.stream-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stream-screen span {
+    color: #777;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.clip-screen iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.clip h3 {
+    margin: 12px 0 7px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 800;
+}
+
+.twitch-link {
+    display: inline-block;
+    color: #b66cff;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.twitch-link:hover {
+    color: #d3a6ff;
+}
+
+
+/* =========================================
+   BOTTOM CARDS
+========================================= */
+
+.bottom-section {
+    width: 969px;
+    max-width: 100%;
+    margin: 65px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 303px);
+    gap: 30px;
+    align-items: start;
+}
+
+.bottom-card {
+    position: relative;
+    width: 303px;
+    height: 404px;
+    padding: 14px;
+
+    background: #1b1b1b;
+    border: 1px solid #2c2c2c;
+    border-radius: 11px;
+
+    overflow: visible;
+    transition: border-color .2s ease;
+}
+
+.bottom-card:hover {
+    border-color: #414141;
+}
+
+.bottom-card > h2 {
+    position: absolute;
+    top: -34px;
+    left: 0;
+
+    width: 100%;
+    margin: 0;
+
+    color: #fff;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 900;
+    letter-spacing: .2px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   NEWS
+========================================= */
+
+.news-card-section {
+    padding: 14px;
+}
+
+#news-container {
+    height: 100%;
+    max-height: 374px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #484848 transparent;
+}
+
+.news-card {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 13px 0;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #353535;
+    border-radius: 0;
+}
+
+.news-card:first-child {
+    padding-top: 0;
+}
+
+.news-card:last-child {
+    border-bottom: none;
+}
+
+.news-image {
+    display: block;
+    width: 100%;
+    height: 145px;
+    margin-bottom: 12px;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #292929;
+    border-radius: 8px;
+
+    transition: opacity .2s ease;
+}
+
+.news-card:hover .news-image {
+    opacity: .88;
+}
+
+.news-card h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 800;
+}
+
+.news-card p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+}
+
+/* News scrollbar */
+
+#news-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+#news-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#news-container::-webkit-scrollbar-thumb {
+    background: #484848;
+    border-radius: 10px;
+}
+
+#news-container::-webkit-scrollbar-thumb:hover {
+    background: #686868;
+}
+
+
+/* =========================================
+   TWITCH
+========================================= */
+
+.twitch-card {
+    padding: 14px;
+}
+
+.twitch-profile {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+}
+
+.profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+
+    overflow: hidden;
+    background: #303030;
+    border-radius: 9px;
+}
+
+.profile-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-label {
+    width: 64px;
+    height: 16px;
+    background: #303030;
+    border-radius: 4px;
+}
+
+.twitch-profile h3 {
+    margin: 7px 0 8px;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 900;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat strong {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 900;
+}
+
+.stat span {
+    margin-top: 2px;
+    color: #888;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+}
+
+.second-stats {
+    margin-top: 12px;
+}
+
+.twitch-profile h4 {
+    margin: 15px 0 10px;
+    font-size: 15px;
+    line-height: 19px;
+    font-weight: 800;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.category-placeholder {
+    width: 100%;
+    height: 84px;
+    overflow: hidden;
+
+    background: #303030;
+    border-radius: 7px;
+}
+
+.category-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   LATEST RELEASE
+========================================= */
+
+.release-card {
+    padding: 14px;
+}
+
+.release-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    background: #303030;
+    border-radius: 8px;
+}
+
+.release-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.release-card h3 {
+    margin: 10px 0 3px;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 900;
+}
+
+.release-artist {
+    margin: 0 0 4px;
+    font-size: 15px;
+    line-height: 20px;
+    color: #bbb;
+    font-weight: 600;
+}
+
+.release-description {
+    margin: 0;
+    color: #888;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   EMPTY IMAGES
+========================================= */
+
+img[src=""],
+img:not([src]),
+img[src^="ВСТАВЬ_"],
+img[src^="ССЫЛКА_"] {
+    display: none;
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .page {
+        max-width: calc(100% - 40px);
+    }
+
+    .bottom-section {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .bottom-card {
+        width: 100%;
+    }
+
+    .categories {
+        gap: 5px;
+    }
+
+    .category-placeholder {
+        height: 75px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE — SMALL TABLETS
+========================================= */
+
+@media (max-width: 750px) {
+
+    header {
+        height: auto;
+        padding: 24px 0;
+
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .top-section {
+        flex-wrap: wrap;
+    }
+
+    .bottom-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 55px;
+    }
+
+    .bottom-card {
+        height: 404px;
+    }
+
+    .release-cover {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE — PHONES
+========================================= */
+
+@media (max-width: 520px) {
+
+    .page {
+        width: calc(100% - 32px);
+        max-width: none;
+    }
+
+    .site-logo {
+        font-size: 24px;
+    }
+
+    .top-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .stream,
+    .clip {
+        width: 100%;
+        max-width: 340px;
+        flex-basis: auto;
+    }
+
+    .stream-screen,
+    .clip-screen {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .bottom-section {
+        grid-template-columns: 1fr;
+        width: 100%;
+        row-gap: 55px;
+    }
+
+    .bottom-card {
+        width: 100%;
+    }
+
+    .release-cover {
+        width: 100%;
+    }
+}
+
+/* Убираем подсветку и свечение блоков */
+
+.bottom-card,
+.bottom-card:hover {
+    box-shadow: none !important;
+    filter: none !important;
+    border-color: #2c2c2c;
+    outline: none;
+}
+
+.bottom-card * {
+    text-shadow: none;
+}
+
+/* Новая компоновка шапки */
+
+header {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-right nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+
+/* =====================================
+   MUSIC PAGE — НОВАЯ СЕТКА
+===================================== */
+
+.music-page {
+    padding-top: 5px;
+}
+
+/* ТРИ КАРТОЧКИ ТРЕКОВ */
+
+.music-tracks {
+    width: 969px;
+    max-width: 100%;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 303px);
+    gap: 30px;
+}
+
+.music-track {
+    width: 303px;
+    height: 404px;
+    min-width: 0;
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #1b1b1b;
+    border: 1px solid #2c2c2c;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.track-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    background: #292929;
+    border-radius: 8px;
+}
+
+.track-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.track-info {
+    margin-top: 13px;
+}
+
+.track-info h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 800;
+}
+
+.track-info p {
+    margin: 0 0 5px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 17px;
+}
+
+.track-info span {
+    color: #777;
+    font-size: 11px;
+}
+
+.track-link {
+    display: inline-block;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 10px;
+
+    color: #b66cff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* НИЖНИЕ ДВА БЛОКА */
+
+.music-bottom {
+    width: 969px;
+    max-width: 100%;
+    margin: 65px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+.music-bottom-card {
+    position: relative;
+    width: 100%;
+    height: 404px;
+    min-width: 0;
+    padding: 14px;
+
+    background: #1b1b1b;
+    border: 1px solid #2c2c2c;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.music-bottom-card > h2 {
+    position: absolute;
+    top: -34px;
+    left: 0;
+
+    margin: 0;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 900;
+}
+
+/* ПОПУЛЯРНЫЙ КЛИП */
+
+.popular-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    background: #292929;
+    border-radius: 8px;
+}
+
+.popular-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.popular-clip h3 {
+    margin: 15px 0 6px;
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 800;
+}
+
+.popular-clip p {
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 400;
+}
+
+/* МУЗЫКАЛЬНЫЕ ПЛОЩАДКИ */
+
+.platform-list {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.platform-item {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border-bottom: 1px solid #353535;
+}
+
+.platform-item:last-child {
+    border-bottom: none;
+}
+
+.platform-image {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    background: #292929;
+    border-radius: 9px;
+}
+
+.platform-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.platform-item span {
+    transition: color 0.2s ease;
+}
+
+.platform-item:hover span {
+    color: #b66cff;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 1100px) {
+    .music-tracks {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .music-track {
+        width: 100%;
+    }
+
+    .music-bottom {
+        width: 100%;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 750px) {
+    .music-tracks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .music-bottom {
+        grid-template-columns: 1fr;
+        row-gap: 55px;
+    }
+}
+
+@media (max-width: 520px) {
+    .music-tracks {
+        grid-template-columns: 1fr;
+    }
+
+    .music-track {
+        max-width: 303px;
+        margin: 0 auto;
+    }
+}
+
+/* =====================================
+   MUSIC PAGE — SAFE OVERRIDES
+   Эти правила затрагивают только music.html
+===================================== */
+
+.music-page .music-bottom {
+    margin-top: 50px;
+    align-items: stretch;
+}
+
+/* Нижние блоки одинаковой высоты */
+.music-page .music-bottom-card,
+.music-page .popular-clip-block {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    min-width: 0;
+    aspect-ratio: auto;
+    padding: 14px;
+    background: #1b1b1b;
+    border: 1px solid #2c2c2c;
+    border-radius: 11px;
+}
+
+/* Заголовки нижнего ряда */
+.music-page .music-bottom-card > h2,
+.music-page .popular-clip-block > h2 {
+    position: absolute;
+    top: -34px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 900;
+    letter-spacing: .2px;
+    white-space: nowrap;
+}
+
+/* Популярный клип: изображение сверху, текст под ним */
+.music-page .popular-clip-block {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+
+.music-page .popular-clip {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    border-radius: 0;
+}
+
+.music-page .popular-video {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
+    overflow: hidden;
+    background: #292929;
+    border-radius: 8px;
+}
+
+.music-page .popular-video img,
+.music-page .popular-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+}
+
+.music-page .popular-clip h3 {
+    position: static;
+    z-index: auto;
+    margin: 12px 0 5px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 800;
+}
+
+.music-page .popular-clip p {
+    position: static;
+    z-index: auto;
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+/* Площадки равномерно распределены по высоте карточки */
+.music-page .platforms-card {
+    overflow: hidden;
+}
+
+.music-page .platforms-card .platform-list {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.music-page .platforms-card .platform-image {
+    width: 46px;
+    height: 46px;
+}
+
+@media (max-width: 750px) {
+    .music-page .music-bottom {
+        grid-template-columns: 1fr;
+        row-gap: 55px;
+    }
+}
+
+MUSIC INDEX
+
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+    import {
+        getFirestore,
+        collection,
+        getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAEjAdFUBXgoahWGDcaETyUKftxp4u-NKY",
+        authDomain: "launcher-f90d4.firebaseapp.com",
+        projectId: "launcher-f90d4",
+        storageBucket: "launcher-f90d4.firebasestorage.app",
+        messagingSenderId: "744471326470",
+        appId: "1:744471326470:web:b8989cdfea07d24ad77887",
+        measurementId: "G-PXK1TWLMND"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function loadNews() {
+        const container = document.getElementById("news-container");
+
+        try {
+            const querySnapshot = await getDocs(collection(db, "news"));
+
+            container.innerHTML = "";
+
+            querySnapshot.forEach((doc) => {
+                const news = doc.data();
+
+                const card = document.createElement("div");
+                card.className = "news-card";
+
+                if (news.url) {
+                    const image = document.createElement("img");
+                    image.src = news.url;
+                    image.alt = news.title || "Изображение новости";
+                    image.className = "news-image";
+                    card.appendChild(image);
+                }
+
+                const title = document.createElement("h3");
+                title.textContent = news.title || "Без названия";
+
+                const text = document.createElement("p");
+                text.textContent = news.text || "";
+
+                card.appendChild(title);
+                card.appendChild(text);
+
+                container.appendChild(card);
+            });
+
+            if (querySnapshot.empty) {
+                container.textContent = "Новостей пока нет";
+            }
+
+        } catch (error) {
+            console.error("Ошибка загрузки новостей:", error);
+            container.textContent = "Не удалось загрузить новости";
+        }
+    }
+
+    loadNews();
+</script>
+
+
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /news/{document} {
+        allow read: if true;
+        allow write: if false;
+    }
+
+    match /dailyClip/{document} {
+        allow read: if true;
+        allow write: if false;
+    }
+
+    match /popularClip/{document} {
+        allow read: if true;
+        allow write: if false;
+    }
+
+    match /tracks/{document} {
+        allow read: if true;
+        allow write: if false;
+    }
+
+    match /releases/{document} {
+        allow read: if true;
+        allow write: if false;
+    }
+    match /users/{userId} {
+        allow read, write: if request.auth != null
+        && request.auth.uid == userId;
+    }
+  }
+}

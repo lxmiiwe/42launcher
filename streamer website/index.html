@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>42LAUNCHER</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="page">
+
+    <header>
+        <a class="site-logo" href="index.html">42LAUNCHER</a>
+
+        <div class="header-right">
+            <nav>
+                <a class="active" href="index.html">Главная</a>
+                <a href="music.html">Музыка</a>
+                <a href="#" id="auth-open">Зарегистрироваться</a>
+            </nav>
+
+            <div class="avatar-menu" id="avatar-menu">
+                <div class="avatar-placeholder" tabindex="0" role="button" aria-label="Меню аккаунта">
+                    <img src="5.png" alt="Аватар">
+                </div>
+
+                <div class="avatar-dropdown">
+                    <div class="avatar-dropdown__name" id="avatar-name">Гость</div>
+
+                    <button
+                        class="avatar-dropdown__btn avatar-dropdown__btn--logout"
+                        type="button"
+                        id="logout-btn"
+                        hidden
+                    >Выйти</button>
+
+                    <button
+                        class="avatar-dropdown__btn"
+                        type="button"
+                        id="avatar-login-btn"
+                    >Войти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="top-section">
+
+            <section class="stream">
+                <h2>СТРИМ</h2>
+
+                <div class="stream-screen">
+                    <span>НЕ В СЕТИ</span>
+                </div>
+            </section>
+
+            <section class="clip">
+                <h2>КЛИП ДНЯ</h2>
+
+                <div class="clip-screen">
+                    <iframe
+                        id="daily-clip-frame"
+                        src=""
+                        title="Клип дня"
+                        style="display: none;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <h3 id="daily-clip-title">Загрузка клипа...</h3>
+
+                <a
+                    id="daily-clip-link"
+                    class="twitch-link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="display: none;">
+                    Смотреть на Twitch
+                </a>
+            </section>
+
+        </section>
+
+        <section class="bottom-section">
+
+            <!-- НОВОСТИ -->
+
+            <section class="bottom-card news-card-section">
+                <h2>НОВОСТИ</h2>
+
+                <div id="news-container">
+                    <p>Загрузка новостей...</p>
+                </div>
+            </section>
+
+            <!-- TWITCH -->
+
+            <section class="bottom-card twitch-card">
+                <h2>TWITCH</h2>
+
+                <div class="twitch-profile">
+
+                    <div class="profile-top">
+                        <div class="profile-avatar">
+                            <img src="5.png" alt="Аватар Twitch">
+                        </div>
+
+                        <div class="profile-label">
+                            <img src="rank.png" alt="rank">
+                        </div>
+                    </div>
+
+                    <h3>5opka</h3>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <strong>1 млн</strong>
+                            <span>подписчиков</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>5 154</strong>
+                            <span>средний онлайн</span>
+                        </div>
+                    </div>
+
+                    <div class="stats second-stats">
+                        <div class="stat">
+                            <strong>6 504</strong>
+                            <span>часов стрима</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>53 890</strong>
+                            <span>рекорд по онлайну</span>
+                        </div>
+                    </div>
+
+                    <h4>Популярные категории</h4>
+
+                    <div class="categories">
+                        <div class="category-placeholder">
+                            <img src="jc.png" alt="Категория 1">
+                        </div>
+
+                        <div class="category-placeholder">
+                            <img src="mc.png" alt="Категория 2">
+                        </div>
+
+                        <div class="category-placeholder">
+                            <img src="fn.png" alt="Категория 3">
+                        </div>
+
+                        <div class="category-placeholder">
+                            <img src="ets.png" alt="Категория 4">
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ПОСЛЕДНИЙ РЕЛИЗ -->
+
+            <section class="bottom-card release-card">
+                <h2>ПОСЛЕДНИЙ РЕЛИЗ</h2>
+
+                <a id="release-link" href="#" target="_blank" rel="noopener noreferrer">
+                    <div class="release-cover">
+                        <img id="release-cover" src="" alt="Обложка релиза">
+                    </div>
+                </a>
+
+                <div class="release-info">
+                    <h3 id="release-title">Загрузка...</h3>
+                    <p id="release-artist" class="release-artist"></p>
+                    <span id="release-description" class="release-description"></span>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ И ВХОДА -->
+
+<div class="auth-modal" id="auth-modal">
+
+    <div class="auth-modal-content">
+
+        <button class="auth-close" id="auth-close" type="button">&times;</button>
+
+        <h2 id="auth-title">РЕГИСТРАЦИЯ</h2>
+        <p id="auth-subtitle">Создай аккаунт 42LAUNCHER</p>
+
+        <form id="register-form">
+
+            <input
+                type="text"
+                id="register-username"
+                placeholder="Имя пользователя"
+                autocomplete="nickname"
+                required
+            >
+
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Электронная почта"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Пароль"
+                minlength="6"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit" id="auth-submit">
+                ЗАРЕГИСТРИРОВАТЬСЯ
+            </button>
+
+        </form>
+
+        <div id="auth-message"></div>
+
+        <p class="auth-switch">
+            <span id="auth-switch-text">Уже есть аккаунт?</span>
+            <button type="button" id="auth-switch-btn">Войти</button>
+        </p>
+
+    </div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

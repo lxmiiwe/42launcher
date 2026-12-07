@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>42LAUNCHER — Музыка</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="page">
+
+    <header>
+        <a class="site-logo" href="index.html">42LAUNCHER</a>
+
+        <div class="header-right">
+            <nav>
+                <a href="index.html">Главная</a>
+                <a class="active" href="music.html">Музыка</a>
+                <a href="#" id="auth-open">Зарегистрироваться</a>
+            </nav>
+
+            <div class="avatar-menu" id="avatar-menu">
+                <div class="avatar-placeholder" tabindex="0" role="button" aria-label="Меню аккаунта">
+                    <img src="5.png" alt="Аватар">
+                </div>
+
+                <div class="avatar-dropdown">
+                    <div class="avatar-dropdown__name" id="avatar-name">Гость</div>
+
+                    <button
+                        class="avatar-dropdown__btn avatar-dropdown__btn--logout"
+                        type="button"
+                        id="logout-btn"
+                        hidden
+                    >Выйти</button>
+
+                    <button
+                        class="avatar-dropdown__btn"
+                        type="button"
+                        id="avatar-login-btn"
+                    >Войти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="music-page">
+
+        <!-- ТРЕКИ -->
+
+        <section class="music-tracks" id="featured-tracks">
+            <p>Загрузка треков...</p>
+        </section>
+
+        <!-- НИЖНИЕ БЛОКИ -->
+
+        <section class="music-bottom">
+
+            <!-- ПОПУЛЯРНЫЙ КЛИП -->
+
+            <section class="popular-clip-block">
+                <h2>ПОПУЛЯРНЫЙ КЛИП</h2>
+
+                <div class="popular-clip">
+
+                    <a
+                        class="popular-video"
+                        id="popular-clip-link"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <img
+                            id="popular-clip-image"
+                            src="clip.png"
+                            alt="Популярный клип">
+                    </a>
+
+                    <h3 id="popular-clip-title">Загрузка клипа...</h3>
+                    <p id="popular-clip-artist"></p>
+
+                </div>
+            </section>
+
+            <!-- МУЗЫКАЛЬНЫЕ ПЛОЩАДКИ -->
+
+            <article class="music-bottom-card platforms-card">
+
+                <h2>МУЗЫКАЛЬНЫЕ ПЛОЩАДКИ</h2>
+
+                <div class="platform-list">
+
+                    <a href="https://music.yandex.ru/artist/7544304" class="platform-item">
+                        <div class="platform-image">
+                            <img src="ymus.png" alt="Яндекс Музыка">
+                        </div>
+                        <span>Яндекс Музыка</span>
+                    </a>
+
+                    <a href="https://open.spotify.com/artist/6hSwHa5Se498WfUj6zf4WN" class="platform-item">
+                        <div class="platform-image">
+                            <img src="spotify.png" alt="Spotify">
+                        </div>
+                        <span>Spotify</span>
+                    </a>
+
+                    <a href="https://music.apple.com/ru/artist/5opka/1468269023" class="platform-item">
+                        <div class="platform-image">
+                            <img src="apple.png" alt="Apple Music">
+                        </div>
+                        <span>Apple Music</span>
+                    </a>
+
+                    <a href="https://m.vk.ru/artist/5opka" class="platform-item">
+                        <div class="platform-image">
+                            <img src="vk.png" alt="VK Музыка">
+                        </div>
+                        <span>VK Музыка</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ВСЕ ТРЕКИ -->
+
+        <section class="alltracks">
+
+            <h2>ВСЕ ТРЕКИ</h2>
+
+            <div class="tracks-filter" id="tracks-filter">
+                <button class="genre-btn active" data-genre="all">
+                    ВСЕ
+                </button>
+            </div>
+
+            <div class="music-tracks" id="music-tracks">
+                <p>Загрузка треков...</p>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+
+<!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ И ВХОДА -->
+
+<div class="auth-modal" id="auth-modal">
+
+    <div class="auth-modal-content">
+
+        <button class="auth-close" id="auth-close" type="button">&times;</button>
+
+        <h2 id="auth-title">РЕГИСТРАЦИЯ</h2>
+        <p id="auth-subtitle">Создай аккаунт 42LAUNCHER</p>
+
+        <form id="register-form">
+
+            <input
+                type="text"
+                id="register-username"
+                placeholder="Имя пользователя"
+                autocomplete="nickname"
+                required
+            >
+
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Электронная почта"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Пароль"
+                minlength="6"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit" id="auth-submit">
+                ЗАРЕГИСТРИРОВАТЬСЯ
+            </button>
+
+        </form>
+
+        <div id="auth-message"></div>
+
+        <p class="auth-switch">
+            <span id="auth-switch-text">Уже есть аккаунт?</span>
+            <button type="button" id="auth-switch-btn">Войти</button>
+        </p>
+
+    </div>
+
+</div>
+
+<script type="module" src="js/music.js"></script>
+
+</body>
+</html>
