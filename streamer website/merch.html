@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCH | 42LAUNCHER</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <a href="index.html" class="site-logo">42LAUNCHER</a>
+
+        <div class="header-right">
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="music.html">Музыка</a>
+                <a href="merch.html" class="active">Мерч</a>
+                <a href="#" id="auth-open">Зарегистрироваться</a>
+            </nav>
+
+            <div class="avatar-menu" id="avatar-menu">
+                <div class="avatar-placeholder">
+                    <img src="images/5.png" id="avatar-image" alt="Профиль">
+                </div>
+
+                <div class="avatar-dropdown">
+                    <p class="avatar-dropdown__name" id="avatar-name">Гость</p>
+
+                    <a href="account.html" class="avatar-dropdown__btn">
+                        Мой аккаунт
+                    </a>
+
+                    <button class="avatar-dropdown__btn" id="auth-open">
+                        Войти
+                    </button>
+
+                    <button class="avatar-dropdown__btn avatar-dropdown__btn--logout" id="logout-btn" hidden>
+                        Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="music-page">
+
+        <section class="alltracks merch-section">
+            <h2>Мерч</h2>
+
+            <div id="merch-products" class="music-tracks">
+                <p class="merch-message">Загрузка товаров...</p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ И ВХОДА -->
+
+<div class="auth-modal" id="auth-modal">
+
+    <div class="auth-modal-content">
+
+        <button class="auth-close" id="auth-close" type="button">&times;</button>
+
+        <h2 id="auth-title">РЕГИСТРАЦИЯ</h2>
+        <p id="auth-subtitle">Создай аккаунт 42LAUNCHER</p>
+
+        <form id="register-form">
+
+            <input
+                type="text"
+                id="register-username"
+                placeholder="Имя пользователя"
+                autocomplete="nickname"
+                required
+            >
+
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Электронная почта"
+                autocomplete="email"
+                required
+            >
+
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Пароль"
+                minlength="6"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit" id="auth-submit">
+                ЗАРЕГИСТРИРОВАТЬСЯ
+            </button>
+
+        </form>
+
+        <div id="auth-message"></div>
+
+        <p class="auth-switch">
+            <span id="auth-switch-text">Уже есть аккаунт?</span>
+            <button type="button" id="auth-switch-btn">Войти</button>
+        </p>
+
+    </div>
+
+</div>
+
+<script type="module" src="js/merch.js"></script>
+
+</body>
+</html>

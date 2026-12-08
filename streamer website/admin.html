@@ -6,416 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Админ-панель — 42LAUNCHER</title>
 
+    <link rel="stylesheet" href="css/style.css">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #101010;
-            color: #fff;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        button, input, textarea, select {
-            font: inherit;
-        }
-
-        button {
-            cursor: pointer;
-        }
-
-        .admin-layout {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 250px;
-            flex-shrink: 0;
-            padding: 30px 20px;
-            background: #181818;
-            border-right: 1px solid #292929;
-        }
-
-        .logo {
-            display: block;
-            margin-bottom: 45px;
-            color: #fff;
-            font-size: 19px;
-            font-weight: 900;
-            text-decoration: none;
-        }
-
-        .sidebar-label {
-            margin: 0 0 12px;
-            color: #666;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-        }
-
-        .nav-button {
-            display: block;
-            width: 100%;
-            margin-bottom: 7px;
-            padding: 13px 15px;
-            border: 0;
-            border-radius: 9px;
-            background: transparent;
-            color: #aaa;
-            text-align: left;
-            font-size: 12px;
-            font-weight: 700;
-            transition: .2s;
-        }
-
-        .nav-button:hover,
-        .nav-button.active {
-            background: #292929;
-            color: #fff;
-        }
-
-        .nav-button.active {
-            box-shadow: inset 3px 0 #a855f7;
-        }
-
-        .sidebar-bottom {
-            margin-top: 40px;
-        }
-
-        .sidebar-bottom a {
-            display: block;
-            margin-bottom: 15px;
-            color: #888;
-            font-size: 12px;
-            text-decoration: none;
-        }
-
-        .logout-button {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #393939;
-            border-radius: 8px;
-            background: transparent;
-            color: #aaa;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .logout-button:hover {
-            color: #fff;
-            background: #292929;
-        }
-
-        .admin-main {
-            width: 100%;
-            max-width: 1200px;
-            padding: 45px;
-        }
-
-        .page-heading {
-            margin-bottom: 30px;
-        }
-
-        .page-heading h1 {
-            margin: 0 0 8px;
-            font-size: 27px;
-            font-weight: 900;
-        }
-
-        .page-heading p {
-            margin: 0;
-            color: #888;
-            font-size: 13px;
-        }
-
-        .admin-panel {
-            display: none;
-        }
-
-        .admin-panel.active {
-            display: block;
-        }
-
-        .admin-card {
-            margin-bottom: 22px;
-            padding: 25px;
-            border: 1px solid #292929;
-            border-radius: 13px;
-            background: #191919;
-        }
-
-        .admin-card h2 {
-            margin: 0 0 22px;
-            font-size: 16px;
-            font-weight: 800;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .field {
-            margin-bottom: 17px;
-        }
-
-        .field.full {
-            grid-column: 1 / -1;
-        }
-
-        .field label {
-            display: block;
-            margin-bottom: 8px;
-            color: #999;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .field input,
-        .field textarea,
-        .field select {
-            width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #353535;
-            border-radius: 8px;
-            outline: none;
-            background: #101010;
-            color: #fff;
-            font-size: 12px;
-        }
-
-        .field input:focus,
-        .field textarea:focus,
-        .field select:focus {
-            border-color: #a855f7;
-        }
-
-        .field textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .form-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 5px;
-        }
-
-        .primary-button,
-        .secondary-button,
-        .danger-button {
-            padding: 12px 17px;
-            border: 0;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .primary-button {
-            background: #a855f7;
-            color: #fff;
-        }
-
-        .primary-button:hover {
-            background: #9333ea;
-        }
-
-        .secondary-button {
-            background: #303030;
-            color: #fff;
-        }
-
-        .danger-button {
-            background: #492222;
-            color: #ffaaaa;
-        }
-
-        button:disabled {
-            cursor: not-allowed;
-            opacity: .5;
-        }
-
-        .status-message {
-            min-height: 18px;
-            margin: 15px 0 0;
-            color: #aaa;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .items-list {
-            display: grid;
-            gap: 10px;
-        }
-
-        .admin-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 15px;
-            border: 1px solid #303030;
-            border-radius: 9px;
-            background: #141414;
-        }
-
-        .admin-item-info {
-            min-width: 0;
-        }
-
-        .admin-item-info strong {
-            display: block;
-            overflow-wrap: anywhere;
-            font-size: 12px;
-        }
-
-        .admin-item-info span {
-            display: block;
-            margin-top: 5px;
-            color: #777;
-            font-size: 10px;
-            overflow-wrap: anywhere;
-        }
-
-        .item-actions {
-            display: flex;
-            flex-shrink: 0;
-            gap: 7px;
-        }
-
-        .item-actions button {
-            padding: 8px 10px;
-            border: 1px solid #383838;
-            border-radius: 6px;
-            background: #222;
-            color: #ddd;
-            font-size: 10px;
-            font-weight: 700;
-        }
-
-        .item-actions button.delete {
-            color: #ff9999;
-        }
-
-        .empty-message {
-            color: #777;
-            font-size: 12px;
-        }
-
-        .access-screen {
-            display: flex;
-            min-height: 100vh;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-            text-align: center;
-        }
-
-        .access-card {
-            max-width: 420px;
-            padding: 35px;
-            border: 1px solid #303030;
-            border-radius: 14px;
-            background: #191919;
-        }
-
-        .access-card h1 {
-            font-size: 22px;
-            font-weight: 900;
-        }
-
-        .access-card p {
-            color: #999;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .access-card a {
-            display: inline-block;
-            margin-top: 12px;
-            color: #c084fc;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        [hidden] {
-            display: none !important;
-        }
-
-        @media (max-width: 750px) {
-            .admin-layout {
-                display: block;
-            }
-
-            .sidebar {
-                width: 100%;
-                padding: 18px;
-                border-right: 0;
-                border-bottom: 1px solid #292929;
-            }
-
-            .logo {
-                margin-bottom: 20px;
-            }
-
-            .sidebar-label {
-                margin-top: 15px;
-            }
-
-            .nav-button {
-                display: inline-block;
-                width: auto;
-                margin: 0 4px 5px 0;
-                padding: 10px 12px;
-            }
-
-            .sidebar-bottom {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 15px;
-                margin-top: 15px;
-            }
-
-            .sidebar-bottom a {
-                margin: 0;
-            }
-
-            .logout-button {
-                width: auto;
-            }
-
-            .admin-main {
-                padding: 25px 17px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .field.full {
-                grid-column: auto;
-            }
-
-            .admin-card {
-                padding: 18px;
-            }
-
-            .admin-item {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -437,6 +33,7 @@
 
         <button class="nav-button active" data-tab="news">Новости</button>
         <button class="nav-button" data-tab="tracks">Треки</button>
+        <button class="nav-button" data-tab="merch">MERCH</button>
         <button class="nav-button" data-tab="dailyClip">Клип дня</button>
         <button class="nav-button" data-tab="popularClip">Популярный клип</button>
         <button class="nav-button" data-tab="release">Последний релиз</button>
@@ -561,6 +158,75 @@
             </div>
 
         </section>
+
+
+        
+        <!-- MERCH -->
+
+        <section class="admin-panel" id="panel-merch">
+
+            <div class="admin-card">
+                <h2 id="merch-form-title">Добавить товар</h2>
+
+                <form id="merch-form">
+                    <input type="hidden" name="documentId">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Название товара</label>
+                            <input name="name" type="text" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Цена (₽)</label>
+                            <input name="price" type="number" min="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Ссылка на изображение</label>
+                            <input name="imageUrl" type="url" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Ссылка на покупку</label>
+                            <input name="link" type="url">
+                        </div>
+
+                        <div class="field full">
+                            <label>Статус товара</label>
+                            <select name="sold" required>
+                                <option value="available">Available</option>
+                                <option value="sold out">Sold out</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-button" type="submit">
+                            Сохранить товар
+                        </button>
+
+                        <button class="secondary-button cancel-edit" type="button" hidden>
+                            Отмена
+                        </button>
+                    </div>
+
+                    <p class="status-message" id="merch-status"></p>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h2>Все товары</h2>
+
+                <div class="items-list" id="merch-list">
+                    <p class="empty-message">Загрузка...</p>
+                </div>
+            </div>
+
+        </section>
+
 
         <!-- КЛИП ДНЯ -->
 

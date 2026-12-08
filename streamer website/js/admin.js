@@ -29,12 +29,22 @@ const collections = {
     news: {
         fields: ["title", "text", "url"],
         title: "title",
-        subtitle: "text"
+        subtitle: "text",
+        formTitle: "новость"
     },
+
     tracks: {
         fields: ["title", "artist", "coverUrl", "listenUrl", "year", "type", "order"],
         title: "title",
-        subtitle: "artist"
+        subtitle: "artist",
+        formTitle: "трек"
+    },
+
+    merch: {
+        fields: ["name", "price", "imageUrl", "link", "sold"],
+        title: "name",
+        subtitle: "price",
+        formTitle: "товар"
     }
 };
 
@@ -43,10 +53,12 @@ const documents = {
         collection: "dailyClip",
         fields: ["title", "clipId", "linkUrl"]
     },
+
     popularClip: {
         collection: "popularClip",
         fields: ["title", "artist", "imageUrl", "linkUrl"]
     },
+
     release: {
         collection: "releases",
         fields: ["title", "artist", "description", "coverUrl", "listenUrl"]
@@ -56,6 +68,7 @@ const documents = {
 const names = {
     news: "НОВОСТИ",
     tracks: "ТРЕКИ",
+    merch: "MERCH",
     dailyClip: "КЛИП ДНЯ",
     popularClip: "ПОПУЛЯРНЫЙ КЛИП",
     release: "ПОСЛЕДНИЙ РЕЛИЗ"
@@ -63,7 +76,8 @@ const names = {
 
 const records = {
     news: new Map(),
-    tracks: new Map()
+    tracks: new Map(),
+    merch: new Map()
 };
 
 
@@ -109,7 +123,7 @@ function getFormData(form, fields) {
 
         let value = input.value.trim();
 
-        if (field === "year" || field === "order") {
+        if (["year", "order", "price"].includes(field)) {
             value = value === "" ? 0 : Number(value);
         }
 
@@ -131,7 +145,7 @@ function fillForm(form, fields, data) {
 }
 
 
-// НОВОСТИ И ТРЕКИ
+// НОВОСТИ, ТРЕКИ И МЕРЧ
 
 async function loadCollection(section) {
     const settings = collections[section];
@@ -175,7 +189,13 @@ async function loadCollection(section) {
             title.textContent = item[settings.title] || "Без названия";
 
             const subtitle = document.createElement("span");
-            subtitle.textContent = item[settings.subtitle] || "";
+
+            if (section === "merch") {
+                subtitle.textContent =
+                    `${Number(item.price) || 0} ₽ · ${item.sold || "available"}`;
+            } else {
+                subtitle.textContent = item[settings.subtitle] || "";
+            }
 
             info.append(title, subtitle);
 
@@ -215,7 +235,7 @@ function editRecord(section, id) {
     fillForm(form, collections[section].fields, data);
 
     document.getElementById(`${section}-form-title`).textContent =
-        section === "news" ? "Редактировать новость" : "Редактировать трек";
+        `Редактировать ${collections[section].formTitle}`;
 
     form.querySelector(".primary-button").textContent = "Сохранить изменения";
     form.querySelector(".cancel-edit").hidden = false;
@@ -233,10 +253,10 @@ function resetForm(section) {
     form.elements.namedItem("documentId").value = "";
 
     document.getElementById(`${section}-form-title`).textContent =
-        section === "news" ? "Добавить новость" : "Добавить трек";
+        `Добавить ${collections[section].formTitle}`;
 
     form.querySelector(".primary-button").textContent =
-        section === "news" ? "Сохранить новость" : "Сохранить трек";
+        `Сохранить ${collections[section].formTitle}`;
 
     form.querySelector(".cancel-edit").hidden = true;
 
@@ -244,7 +264,7 @@ function resetForm(section) {
 }
 
 
-// СОХРАНЕНИЕ НОВОСТЕЙ И ТРЕКОВ
+// СОХРАНЕНИЕ НОВОСТЕЙ, ТРЕКОВ И МЕРЧА
 
 async function saveCollection(section) {
     const form = document.getElementById(`${section}-form`);
@@ -298,7 +318,7 @@ async function removeRecord(section, id) {
 
 // СОБЫТИЯ ФОРМ
 
-["news", "tracks"].forEach(section => {
+["news", "tracks", "merch"].forEach(section => {
     const form = document.getElementById(`${section}-form`);
 
     form.addEventListener("submit", event => {
@@ -405,6 +425,7 @@ onAuthStateChanged(auth, async user => {
     await Promise.all([
         loadCollection("news"),
         loadCollection("tracks"),
+        loadCollection("merch"),
         loadSingle("dailyClip"),
         loadSingle("popularClip"),
         loadSingle("release")
