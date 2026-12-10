@@ -45,6 +45,8 @@ export function initAuthUI() {
     const avatar = avatarMenu?.querySelector(".avatar-placeholder");
     const avatarImage = avatarMenu?.querySelector(".avatar-placeholder img");
 
+    const adminPanelBtn = document.getElementById("admin-panel-btn");
+    
     let authMode = "register";
 
 
@@ -217,6 +219,13 @@ export function initAuthUI() {
 
         if (logoutBtn) logoutBtn.hidden = !loggedIn;
         if (avatarLoginBtn) avatarLoginBtn.hidden = loggedIn;
+
+
+        const isAdmin = user?.uid === "aZHkVo73HOOuB63VDbI6CkzN9vz2";
+
+        if (adminPanelBtn) {
+            adminPanelBtn.hidden = !isAdmin;
+        }
     });
 
 
