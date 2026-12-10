@@ -30,7 +30,7 @@
 
             <div class="avatar-menu" id="avatar-menu">
                 <div class="avatar-placeholder" tabindex="0" role="button" aria-label="Меню аккаунта">
-                    <img src="5.png" alt="Аватар">
+                    <img src="pics/5.png" alt="Аватар">
                 </div>
 
                 <div class="avatar-dropdown">
@@ -49,13 +49,12 @@
                         id="avatar-login-btn"
                     >Войти</button>
                 </div>
-
-                </div>
             </div>
         </div>
     </header>
+</div>
 
-    <main>
+<main>
 
         <section class="top-section">
 
@@ -116,11 +115,11 @@
 
                     <div class="profile-top">
                         <div class="profile-avatar">
-                            <img src="5.png" alt="Аватар Twitch">
+                            <img src="pics/5.png" alt="Аватар Twitch">
                         </div>
 
                         <div class="profile-label">
-                            <img src="rank.png" alt="rank">
+                            <img src="pics/rank.png" alt="rank">
                         </div>
                     </div>
 
@@ -154,19 +153,19 @@
 
                     <div class="categories">
                         <div class="category-placeholder">
-                            <img src="jc.png" alt="Категория 1">
+                            <img src="pics/jc.png" alt="Категория 1">
                         </div>
 
                         <div class="category-placeholder">
-                            <img src="mc.png" alt="Категория 2">
+                            <img src="pics/mc.png" alt="Категория 2">
                         </div>
 
                         <div class="category-placeholder">
-                            <img src="fn.png" alt="Категория 3">
+                            <img src="pics/fn.png" alt="Категория 3">
                         </div>
 
                         <div class="category-placeholder">
-                            <img src="ets.png" alt="Категория 4">
+                            <img src="pics/ets.png" alt="Категория 4">
                         </div>
                     </div>
 
@@ -193,8 +192,7 @@
 
         </section>
 
-    </main>
-</div>
+</main>
 
 
 <!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ И ВХОДА -->
@@ -209,36 +207,11 @@
         <p id="auth-subtitle">Создай аккаунт 42LAUNCHER</p>
 
         <form id="register-form">
+            <input type="text" id="register-username" placeholder="Имя пользователя" autocomplete="nickname" required>
+            <input type="email" id="register-email" placeholder="Электронная почта" autocomplete="email" required>
+            <input type="password" id="register-password" placeholder="Пароль" minlength="6" autocomplete="new-password" required>
 
-            <input
-                type="text"
-                id="register-username"
-                placeholder="Имя пользователя"
-                autocomplete="nickname"
-                required
-            >
-
-            <input
-                type="email"
-                id="register-email"
-                placeholder="Электронная почта"
-                autocomplete="email"
-                required
-            >
-
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Пароль"
-                minlength="6"
-                autocomplete="new-password"
-                required
-            >
-
-            <button type="submit" id="auth-submit">
-                ЗАРЕГИСТРИРОВАТЬСЯ
-            </button>
-
+            <button type="submit" id="auth-submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
         </form>
 
         <div id="auth-message"></div>
@@ -252,7 +225,7 @@
 
 </div>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/script.js"></script>
 
 </body>
 </html>

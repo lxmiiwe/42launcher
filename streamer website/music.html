@@ -31,7 +31,7 @@
 
             <div class="avatar-menu" id="avatar-menu">
                 <div class="avatar-placeholder" tabindex="0" role="button" aria-label="Меню аккаунта">
-                    <img src="5.png" alt="Аватар">
+                    <img src="pics/5.png" alt="Аватар">
                 </div>
 
                 <div class="avatar-dropdown">
@@ -81,7 +81,7 @@
 
                         <img
                             id="popular-clip-image"
-                            src="clip.png"
+                            src="pics/clip.png"
                             alt="Популярный клип">
                     </a>
 
@@ -101,28 +101,28 @@
 
                     <a href="https://music.yandex.ru/artist/7544304" class="platform-item">
                         <div class="platform-image">
-                            <img src="ymus.png" alt="Яндекс Музыка">
+                            <img src="pics/ymus.png" alt="Яндекс Музыка">
                         </div>
                         <span>Яндекс Музыка</span>
                     </a>
 
                     <a href="https://open.spotify.com/artist/6hSwHa5Se498WfUj6zf4WN" class="platform-item">
                         <div class="platform-image">
-                            <img src="spotify.png" alt="Spotify">
+                            <img src="pics/spotify.png" alt="Spotify">
                         </div>
                         <span>Spotify</span>
                     </a>
 
                     <a href="https://music.apple.com/ru/artist/5opka/1468269023" class="platform-item">
                         <div class="platform-image">
-                            <img src="apple.png" alt="Apple Music">
+                            <img src="pics/apple.png" alt="Apple Music">
                         </div>
                         <span>Apple Music</span>
                     </a>
 
                     <a href="https://m.vk.ru/artist/5opka" class="platform-item">
                         <div class="platform-image">
-                            <img src="vk.png" alt="VK Музыка">
+                            <img src="pics/vk.png" alt="VK Музыка">
                         </div>
                         <span>VK Музыка</span>
                     </a>
@@ -167,36 +167,11 @@
         <p id="auth-subtitle">Создай аккаунт 42LAUNCHER</p>
 
         <form id="register-form">
+            <input type="text" id="register-username" placeholder="Имя пользователя" autocomplete="nickname" required>
+            <input type="email" id="register-email" placeholder="Электронная почта" autocomplete="email" required>
+            <input type="password" id="register-password" placeholder="Пароль" minlength="6" autocomplete="new-password" required>
 
-            <input
-                type="text"
-                id="register-username"
-                placeholder="Имя пользователя"
-                autocomplete="nickname"
-                required
-            >
-
-            <input
-                type="email"
-                id="register-email"
-                placeholder="Электронная почта"
-                autocomplete="email"
-                required
-            >
-
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Пароль"
-                minlength="6"
-                autocomplete="new-password"
-                required
-            >
-
-            <button type="submit" id="auth-submit">
-                ЗАРЕГИСТРИРОВАТЬСЯ
-            </button>
-
+            <button type="submit" id="auth-submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
         </form>
 
         <div id="auth-message"></div>
@@ -210,7 +185,7 @@
 
 </div>
 
-<script type="module" src="js/music.js"></script>
+<script type="module" src="js/script.js"></script>
 
 </body>
 </html>

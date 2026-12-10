@@ -1,6 +1,6 @@
+// Админ-панель: управление новостями, треками, мерчем и блоками на сайте
 
 import { auth, db } from "./firebase.js";
-
 import {
     collection,
     getDocs,
@@ -11,20 +11,21 @@ import {
     getDoc,
     setDoc
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
 import {
     onAuthStateChanged,
     signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
+// UID владельца сайта — только он видит админку
 const ADMIN_UID = "aZHkVo73HOOuB63VDbI6CkzN9vz2";
 
 const accessScreen = document.getElementById("access-screen");
 const adminLayout = document.getElementById("admin-layout");
 
 
-// НАСТРОЙКИ
+// НАСТРОЙКИ РАЗДЕЛОВ
 
+// Коллекции: несколько документов (списки)
 const collections = {
     news: {
         fields: ["title", "text", "url"],
@@ -48,6 +49,7 @@ const collections = {
     }
 };
 
+// Одиночные документы (одна запись на раздел)
 const documents = {
     dailyClip: {
         collection: "dailyClip",
@@ -65,6 +67,7 @@ const documents = {
     }
 };
 
+// Заголовки вкладок
 const names = {
     news: "НОВОСТИ",
     tracks: "ТРЕКИ",
@@ -74,6 +77,7 @@ const names = {
     release: "ПОСЛЕДНИЙ РЕЛИЗ"
 };
 
+// Загруженные записи по id (чтобы редактировать)
 const records = {
     news: new Map(),
     tracks: new Map(),
@@ -100,7 +104,7 @@ document.querySelectorAll(".nav-button").forEach(button => {
 });
 
 
-// СООБЩЕНИЯ
+// СООБЩЕНИЯ СТАТУСА
 
 function showStatus(id, message, error = false) {
     const element = document.getElementById(id);
@@ -123,6 +127,7 @@ function getFormData(form, fields) {
 
         let value = input.value.trim();
 
+        // Числовые поля превращаем в числа
         if (["year", "order", "price"].includes(field)) {
             value = value === "" ? 0 : Number(value);
         }
@@ -134,7 +139,7 @@ function getFormData(form, fields) {
 }
 
 
-// ЗАПОЛНЕНИЕ ФОРМЫ
+// ЗАПОЛНЕНИЕ ФОРМЫ ДАННЫМИ
 
 function fillForm(form, fields, data) {
     fields.forEach(field => {
@@ -145,7 +150,7 @@ function fillForm(form, fields, data) {
 }
 
 
-// НОВОСТИ, ТРЕКИ И МЕРЧ
+// СПИСКИ: НОВОСТИ, ТРЕКИ И МЕРЧ
 
 async function loadCollection(section) {
     const settings = collections[section];
@@ -167,6 +172,7 @@ async function loadCollection(section) {
             return { id: item.id, ...data };
         });
 
+        // Треки сортируем по полю order
         if (section === "tracks") {
             items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
         }
@@ -223,7 +229,7 @@ async function loadCollection(section) {
 }
 
 
-// РЕДАКТИРОВАНИЕ
+// РЕДАКТИРОВАНИЕ ЗАПИСИ
 
 function editRecord(section, id) {
     const form = document.getElementById(`${section}-form`);
@@ -299,7 +305,7 @@ async function saveCollection(section) {
 }
 
 
-// УДАЛЕНИЕ
+// УДАЛЕНИЕ ЗАПИСИ
 
 async function removeRecord(section, id) {
     if (!confirm("Точно удалить эту запись?")) return;
@@ -316,7 +322,7 @@ async function removeRecord(section, id) {
 }
 
 
-// СОБЫТИЯ ФОРМ
+// СОБЫТИЯ ФОРМ СПИСКОВ
 
 ["news", "tracks", "merch"].forEach(section => {
     const form = document.getElementById(`${section}-form`);
@@ -332,7 +338,7 @@ async function removeRecord(section, id) {
 });
 
 
-// ОДИНОЧНЫЕ ДОКУМЕНТЫ
+// ОДИНОЧНЫЕ ДОКУМЕНТЫ (КЛИП ДНЯ, ПОПУЛЯРНЫЙ КЛИП, РЕЛИЗ)
 
 async function loadSingle(section) {
     const settings = documents[section];
@@ -391,7 +397,7 @@ Object.keys(documents).forEach(section => {
 });
 
 
-// ВЫХОД
+// КНОПКА ВЫХОДА
 
 document.getElementById("logout-button").addEventListener("click", async () => {
     try {
@@ -404,7 +410,7 @@ document.getElementById("logout-button").addEventListener("click", async () => {
 });
 
 
-// ПРОВЕРКА АДМИНИСТРАТОРА
+// ПРОВЕРКА ДОСТУПА АДМИНИСТРАТОРА
 
 onAuthStateChanged(auth, async user => {
     if (!user || user.uid !== ADMIN_UID) {

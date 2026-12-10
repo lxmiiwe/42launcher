@@ -32,7 +32,7 @@
 
             <div class="avatar-menu" id="avatar-menu">
                 <div class="avatar-placeholder">
-                    <img src="images/5.png" id="avatar-image" alt="Профиль">
+                    <img src="pics/5.png" id="avatar-image" alt="Профиль">
                 </div>
 
                 <div class="avatar-dropdown">
@@ -80,36 +80,11 @@
         <p id="auth-subtitle">Создай аккаунт 42LAUNCHER</p>
 
         <form id="register-form">
+            <input type="text" id="register-username" placeholder="Имя пользователя" autocomplete="nickname" required>
+            <input type="email" id="register-email" placeholder="Электронная почта" autocomplete="email" required>
+            <input type="password" id="register-password" placeholder="Пароль" minlength="6" autocomplete="new-password" required>
 
-            <input
-                type="text"
-                id="register-username"
-                placeholder="Имя пользователя"
-                autocomplete="nickname"
-                required
-            >
-
-            <input
-                type="email"
-                id="register-email"
-                placeholder="Электронная почта"
-                autocomplete="email"
-                required
-            >
-
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Пароль"
-                minlength="6"
-                autocomplete="new-password"
-                required
-            >
-
-            <button type="submit" id="auth-submit">
-                ЗАРЕГИСТРИРОВАТЬСЯ
-            </button>
-
+            <button type="submit" id="auth-submit">ЗАРЕГИСТРИРОВАТЬСЯ</button>
         </form>
 
         <div id="auth-message"></div>
@@ -123,7 +98,7 @@
 
 </div>
 
-<script type="module" src="js/merch.js"></script>
+<script type="module" src="js/script.js"></script>
 
 </body>
 </html>
